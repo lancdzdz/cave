@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍷 Ma Cave Complète</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #5f0a87 0%, #a4508b 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .header h1 {
+            color: #d4af37;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .header p {
+            color: #fff;
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+
+        .header .stats {
+            margin-top: 1rem;
+            color: #d4af37;
+            font-size: 1.1rem;
+        }
+
+        .nav-container {
+            background: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-menu {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+        }
+
+        .nav-btn {
+            padding: 1rem 1.5rem;
+            border: 2px solid #5f0a87;
+            background: white;
+            color: #5f0a87;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-btn:hover {
+            background: #5f0a87;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(95, 10, 135, 0.3);
+        }
+
+        .nav-btn.active {
+            background: #5f0a87;
+            color: white;
+            border-color: #d4af37;
+        }
+
+        .wine-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #d4af37;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 1rem;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .beverage-type-section {
+            display: none;
+        }
+
+        .beverage-type-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .beverage-type-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .beverage-type-header h2 {
+            color: #5f0a87;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .region-divider {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            margin: 2rem 0 1rem 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .beverages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .beverage-card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .beverage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .beverage-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #5f0a87 0%, #a4508b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .beverage-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50%, 50%); }
+        }
+
+        .beverage-content {
+            padding: 1.5rem;
+        }
+
+        .beverage-appellation {
+            font-size: 1.3rem;
+            color: #5f0a87;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            line-height: 1.3;
+            min-height: 2.6rem;
+        }
+
+        .beverage-chateau {
+            color: #d4af37;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .beverage-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 0.8rem;
+            border-top: 1px solid #eee;
+        }
+
+        .beverage-year {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .beverage-quantity {
+            background: #d4af37;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #5f0a87;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1;
+        }
+
+        .modal-close:hover {
+            background: #d4af37;
+            transform: rotate(90deg);
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #5f0a87 0%, #a4508b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            color: #5f0a87;
+            margin-bottom: 1rem;
+        }
+
+        .modal-info {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            color: #5f0a87;
+            font-weight: 600;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        .modal-description {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #d4af37;
+        }
+
+        .modal-description h3 {
+            color: #5f0a87;
+            margin-bottom: 1rem;
+        }
+
+        .modal-description p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .instructions {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .instructions h3 {
+            color: #5f0a87;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .instruction-box {
+            background: #fff9e6;
+            border-left: 4px solid #d4af37;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .beverages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🍷 Ma Cave Complète</h1>
+        <p>Collection personnelle de boissons d'exception</p>
+        <div class="stats" id="headerStats"></div>
+    </div>
+
+    <div class="nav-container">
+        <div class="nav-menu" id="navMenu"></div>
+    </div>
+
+    <div class="container">
+        <div id="beverageTypesContainer"></div>
+
+        <div class="instructions">
+            <h3>📝 Comment modifier les données</h3>
+            
+            <div class="instruction-box">
+                <strong>🎯 Structure :</strong><br>
+                • Menu = TYPE de boisson<br>
+                • Sous-sections = RÉGIONS<br>
+                • Cartes = APPELLATIONS (en gros) + Château (en doré)
+            </div>
+
+            <div class="instruction-box">
+                <strong>✏️ Pour modifier :</strong><br>
+                Ligne ~600 du code → "const winesData = {...}"<br>
+                Ajoutez/modifiez/supprimez des boissons facilement !
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-image" id="modalImage">🍷</div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-info">
+                    <div class="info-row">
+                        <span class="info-label">🍇 Appellation</span>
+                        <span class="info-value" id="modalAppellation"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">🏰 Château/Domaine</span>
+                        <span class="info-value" id="modalChateau"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📍 Région</span>
+                        <span class="info-value" id="modalRegion"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">🍷 Type</span>
+                        <span class="info-value" id="modalType"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📅 Année</span>
+                        <span class="info-value" id="modalYear"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">📦 Quantité</span>
+                        <span class="info-value" id="modalQuantity"></span>
+                    </div>
+                </div>
+                <div class="modal-description">
+                    <h3>📖 À propos</h3>
+                    <p id="modalDescription"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+const winesData = {
+    "Vin rouge/blanc": {
+        "Gironde": [
+            {
+                "chateau": "Bouscaut",
+                "appellation": "Château Bouscaut Grand Cru",
+                "year": "2018",
+                "quantity": "4 bouteilles"
+            },
+            {
+                "chateau": "Maucaillou",
+                "appellation": "Moulis",
+                "year": "2007",
+                "quantity": "2 bouteilles"
+            },
+            {
+                "chateau": "Maucaillou",
+                "appellation": "Moulis",
+                "year": "2018",
+                "quantity": "6 bouteilles"
+            },
+            {
+                "chateau": "Château Magdelaine",
+                "appellation": "Saint-Emilion",
+                "year": "1990",
+                "quantity": "3 bouteilles"
+            },
+            {
+                "chateau": "Château Haut Daugay",
+                "appellation": "Saint-Emilion",
+                "year": "2010",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Notre-Dame",
+                "appellation": "Montagne  Saint-Emilion",
+                "year": "2016",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château-Figeac",
+                "appellation": "Saint-Emilion",
+                "year": "2002",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Beaujolais": [
+            {
+                "chateau": "Fabrice Sommier",
+                "appellation": "Beaujolais nouveau",
+                "year": "1973",
+                "quantity": "6 bouteilles"
+            },
+            {
+                "chateau": "Fabrice Sommier",
+                "appellation": "Beaujolais nouveau",
+                "year": "2021",
+                "quantity": "2 bouteilles"
+            },
+            {
+                "chateau": "Fabrice Sommier",
+                "appellation": "Beaujolais nouveau",
+                "year": "2023",
+                "quantity": "3 bouteilles"
+            },
+            {
+                "chateau": "Fabrice Sommier",
+                "appellation": "Beaujolais nouveau",
+                "year": "2024",
+                "quantity": "5 bouteilles"
+            }
+        ],
+        "Bordeaux": [
+            {
+                "chateau": "Château des moines",
+                "appellation": "Lalande de Pomerol",
+                "year": "2022",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Rieussec",
+                "appellation": "Sautern",
+                "year": "1997",
+                "quantity": "2 bouteilles"
+            },
+            {
+                "chateau": "Château du Haut Pick",
+                "appellation": "Sautern",
+                "year": "2013",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Carbonnieux",
+                "appellation": "Pessac-Léognan",
+                "year": "2008",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Tour Maudan",
+                "appellation": "Cadillac",
+                "year": "2005",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château des moines",
+                "appellation": "Lalande de Pomerol",
+                "year": "2020",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Laroze/Famille Meslin",
+                "appellation": "Saint-Emilion",
+                "year": "2016",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Cheval Noir",
+                "appellation": "Saint-Emilion",
+                "year": "2005",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Couhins",
+                "appellation": "Pessac-Léognan",
+                "year": "2010",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Pavillon du Glana",
+                "appellation": "Saint-Julien",
+                "year": "2014",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Tour Saint-Germain",
+                "appellation": "Blaye-Côtes de Bordeaux",
+                "year": "2014",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Godard Bellevue",
+                "appellation": "Côtes de Bordeaux",
+                "year": "2007",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Godard Bellevue",
+                "appellation": "Côtes de Bordeaux",
+                "year": "2010",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Pailhas",
+                "appellation": "Saint-Emilion",
+                "year": "2005",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Bearn": [
+            {
+                "chateau": "Cauhapé",
+                "appellation": "Jurancon",
+                "year": "2007",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Alsace": [
+            {
+                "chateau": "Château Wantz",
+                "appellation": "Vendanges Tardives Gewurztraminer",
+                "year": "2007",
+                "quantity": "4 bouteilles"
+            },
+            {
+                "chateau": "Vincent Spannagel",
+                "appellation": "Gewurztraminer",
+                "year": "2016",
+                "quantity": "2 bouteilles"
+            },
+            {
+                "chateau": "Cave Horstaden",
+                "appellation": "Gewurztraminer",
+                "year": "2019",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Vincent Spannagel",
+                "appellation": "Cuvée \"H\"Gewurztraminer",
+                "year": "2016",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Val de Loire": [
+            {
+                "chateau": "B et JM Pieaux",
+                "appellation": "Vouvray sec",
+                "year": "2022",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Vincent Roussely",
+                "appellation": "Libertine N°11",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château Gaillard/Vigneau-Chevreau",
+                "appellation": "Vouvray ",
+                "year": "2005",
+                "quantity": "2 bouteilles"
+            },
+            {
+                "chateau": "La Croix des Loges",
+                "appellation": "Bonnezeaux",
+                "year": "2004",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "William Fevre",
+                "appellation": "Chablis",
+                "year": "2005",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Californie": [
+            {
+                "chateau": "Stephen Vincent ",
+                "appellation": "California Red Wine",
+                "year": "2009",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Languedoc": [
+            {
+                "chateau": "Château Lancyre",
+                "appellation": "Vieilles Vignes",
+                "year": "2022",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Bourgogne": [
+            {
+                "chateau": "Roux Père & Fils",
+                "appellation": "Saint-Aubin ",
+                "year": "2021",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Génot-Boulanger",
+                "appellation": "Mercurey-Sazenay",
+                "year": "2017",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Pierre Girardin",
+                "appellation": "Volnay",
+                "year": "2017",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Château de Beaune/Bouchard Père et Fils",
+                "appellation": "Meursault ",
+                "year": "2015",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Côte-d'or": [
+            {
+                "chateau": "Château de Beaune/Bouchard Père et Fils",
+                "appellation": "Vigne de L'Enfant Jésus",
+                "year": "2009",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Côte-Du-Rhône": [
+            {
+                "chateau": "Château de Beaulieu",
+                "appellation": "La Chatelaine",
+                "year": "2015",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Bretagne": [
+            {
+                "chateau": "Distillerie des Menhirs",
+                "appellation": "Pommeau de Bretagne",
+                "year": "2016",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Bergerac": [
+            {
+                "chateau": "?",
+                "appellation": "Grand cru",
+                "year": "1970",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Rhône": [
+            {
+                "chateau": "Château d'Or et de Gueules",
+                "appellation": "Costières de Nîmes ",
+                "year": "2020",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Monbazillac ": [
+            {
+                "chateau": "L'Ancienne Cure",
+                "appellation": "Jour de Fruit",
+                "year": "2018",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Emilie-Romagne": [
+            {
+                "chateau": "Vilaveeroni",
+                "appellation": "Lambrusco Emilia",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Côte-de-Gascogne": [
+            {
+                "chateau": "Uby",
+                "appellation": "OO2",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Indre et Loir": [
+            {
+                "chateau": "René Couly-Dutheil",
+                "appellation": "Chinon",
+                "year": "2003",
+                "quantity": "1 bouteille"
+            }
+        ]
+    },
+    "Rosé": {
+        "Côte de Provence": [
+            {
+                "chateau": "Gilardi",
+                "appellation": "Bailli de Provence",
+                "year": "2023",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Gilardi",
+                "appellation": "Bailli de Provence",
+                "year": "2024",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Indre et Loir": [
+            {
+                "chateau": "René Couly-Dutheil",
+                "appellation": "Chinon",
+                "year": "2021",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Ardéchois": [
+            {
+                "chateau": "Grand Aven",
+                "appellation": "Côtes du Vivrais ",
+                "year": "2023",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Côte-de-Gascogne": [
+            {
+                "chateau": "Uby",
+                "appellation": "Osmose",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ]
+    },
+    "Champagne": {
+        "Epernay": [
+            {
+                "chateau": "Besserat de Bellefon",
+                "appellation": "Balanc de Blancs",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "?": [
+            {
+                "chateau": "Charles Heston",
+                "appellation": "Champagne",
+                "year": "?",
+                "quantity": "4 bouteilles"
+            }
+        ],
+        "Villevenard": [
+            {
+                "chateau": "Renard-Barnier",
+                "appellation": "Rosé-Champagne",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Vandières": [
+            {
+                "chateau": "Francis Loriot",
+                "appellation": "Champagne",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ]
+    },
+    "Calvados": {
+        "Chapelle d'Andaine": [
+            {
+                "chateau": "Les Caves Chatels",
+                "appellation": "Pom'Cherry",
+                "year": "?",
+                "quantity": "2 bouteilles"
+            },
+            {
+                "chateau": "Les Caves Chatels",
+                "appellation": "Vieux Calvados",
+                "year": "?",
+                "quantity": "3 bouteilles"
+            },
+            {
+                "chateau": "Les Caves Chatels",
+                "appellation": "Vieux Calvados Réserve J.M. Chatel",
+                "year": "?",
+                "quantity": "7 bouteilles"
+            }
+        ]
+    },
+    "Bouteilles Cadeaux": {
+        "Bourgogne": [
+            {
+                "chateau": "Les Dames Huguettes",
+                "appellation": "Bourgognes Hautes-Côtes de Nuits",
+                "year": "2013",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Chouilly": [
+            {
+                "chateau": "Nicolas Feuillatte",
+                "appellation": "Campagnes",
+                "year": "Millésime 2019",
+                "quantity": "1 bouteille"
+            }
+        ]
+    },
+    "Cidre": {
+        "Chapelle d'Andaine": [
+            {
+                "chateau": "Les Caves Chatels",
+                "appellation": "Cidre bouché doux",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ]
+    },
+    "Gnole": {
+        "Chapelle d'Andaine": [
+            {
+                "chateau": "William , Michel 2000",
+                "appellation": "Cidre bouché doux",
+                "year": "2010",
+                "quantity": "1 bouteille"
+            }
+        ]
+    },
+    "Porto": {
+        "Portugale": [
+            {
+                "chateau": "Andresen",
+                "appellation": "Porto",
+                "year": "?",
+                "quantity": "2 bouteilles"
+            }
+        ]
+    },
+    "Bière": {
+        "Belgique": [
+            {
+                "chateau": "Brasserie Chouffe",
+                "appellation": "La Chouffe",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Delirium",
+                "appellation": "Argentum",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "France": [
+            {
+                "chateau": "Bières de l'Oisan",
+                "appellation": "Bières de l'Oisan",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Brasserie du Bouffay",
+                "appellation": "La Titan Flower",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Brasserie Moulins d'ASCQ",
+                "appellation": "Biclou",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Ocock Brewing",
+                "appellation": "Comet de ses Morts",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Brasserie de Vzelay",
+                "appellation": "Barbe Rouge ",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Brasserie de la Divatte",
+                "appellation": "Trompe Uris",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Brasserie du Bouffay",
+                "appellation": "La Triple",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "La Debauche",
+                "appellation": "Sweet Sorrows",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": 1664,
+                "appellation": 1664,
+                "year": "?",
+                "quantity": "2 bouteilles"
+            }
+        ],
+        "Chartres": [
+            {
+                "chateau": "Brasserie ZZBeers",
+                "appellation": "delabonne",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Haute Savoie": [
+            {
+                "chateau": "Les Brasseurs Savoyards",
+                "appellation": "La Fameuse Bière",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Hautes Alpes": [
+            {
+                "chateau": "Maison Beynet",
+                "appellation": "Gavottine",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Strasbourg": [
+            {
+                "chateau": "Saveurs de nos Régions",
+                "appellation": "Bière anbrée du Nord",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Norvége": [
+            {
+                "chateau": "Amundsen",
+                "appellation": "Ink & Dagger",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ],
+        "Pays-Bas": [
+            {
+                "chateau": "Vandestreek",
+                "appellation": "Bumper NON alcoholic ",
+                "year": "?",
+                "quantity": "1 bouteille"
+            },
+            {
+                "chateau": "Bière sans étiquettes",
+                "appellation": "Bumper NON alcoholic ",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ]
+    },
+    "Soda": {
+        "France": [
+            {
+                "chateau": "Coca Cola",
+                "appellation": "Coca Cola",
+                "year": "?",
+                "quantity": "1 bouteille"
+            }
+        ]
+    },
+    "Total": {}
+};
+        const typeIcons = {
+            "Vin rouge/blanc": "🍷",
+            "Rosé": "🌸",
+            "Champagne": "🥂",
+            "Calvados": "🍎",
+            "Bouteilles Cadeaux": "🎁",
+            "Cidre": "🍏",
+            "Gnole": "🥃",
+            "Porto": "🍇",
+            "Bière": "🍺",
+            "Soda": "🥤",
+            "Total": "📊"
+        };
+
+        let currentType = null;
+
+        function initSite() {
+            createNavigation();
+            createBeverageTypeSections();
+            const firstType = Object.keys(winesData).filter(t => t !== "Total")[0];
+            if (firstType) showBeverageType(firstType);
+            updateHeaderStats();
+        }
+
+        function updateHeaderStats() {
+            let totalItems = 0;
+            let totalBottles = 0;
+            for (const type in winesData) {
+                if (type !== "Total") {
+                    for (const region in winesData[type]) {
+                        for (const item of winesData[type][region]) {
+                            totalItems++;
+                            const qty = item.quantity.match(/\d+/);
+                            totalBottles += qty ? parseInt(qty[0]) : 1;
+                        }
+                    }
+                }
+            }
+            document.getElementById('headerStats').textContent = 
+                `${totalItems} références • ${totalBottles} bouteilles`;
+        }
+
+        function createNavigation() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.innerHTML = Object.keys(winesData).filter(t => t !== "Total").map(type => {
+                const count = Object.values(winesData[type]).flat().length;
+                const icon = typeIcons[type] || "🍷";
+                return `
+                    <button class="nav-btn" onclick="showBeverageType('${type}')">
+                        ${icon} ${type}
+                        <span class="wine-count">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function createBeverageTypeSections() {
+            const container = document.getElementById('beverageTypesContainer');
+            container.innerHTML = Object.entries(winesData).filter(([type]) => type !== "Total").map(([type, regions]) => {
+                const totalItems = Object.values(regions).flat().length;
+                const totalBottles = Object.values(regions).flat().reduce((sum, w) => {
+                    const qty = w.quantity.match(/\d+/);
+                    return sum + (qty ? parseInt(qty[0]) : 1);
+                }, 0);
+                const icon = typeIcons[type] || "🍷";
+
+                return `
+                    <div class="beverage-type-section" id="type-${type.replace(/[^a-z0-9]/gi, '')}">
+                        <div class="beverage-type-header">
+                            <h2>${icon} ${type}</h2>
+                            <p style="color: #666; font-size: 1.1rem;">
+                                ${totalItems} référence${totalItems > 1 ? 's' : ''} • 
+                                ${totalBottles} bouteille${totalBottles > 1 ? 's' : ''}
+                            </p>
+                        </div>
+                        ${Object.entries(regions).map(([region, items]) => `
+                            <div class="region-divider">
+                                📍 ${region} (${items.length} référence${items.length > 1 ? 's' : ''})
+                            </div>
+                            <div class="beverages-grid">
+                                ${items.map((item, index) => `
+                                    <div class="beverage-card" onclick="openModal('${type}', '${region}', ${index})">
+                                        <div class="beverage-image">${icon}</div>
+                                        <div class="beverage-content">
+                                            <div class="beverage-appellation">${item.appellation}</div>
+                                            <div class="beverage-chateau">🏰 ${item.chateau}</div>
+                                            <div class="beverage-details">
+                                                <span class="beverage-year">📅 ${item.year}</span>
+                                                <span class="beverage-quantity">${item.quantity}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function showBeverageType(type) {
+            document.querySelectorAll('.beverage-type-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            const sectionId = 'type-' + type.replace(/[^a-z0-9]/gi, '');
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.includes(type)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            currentType = type;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openModal(type, region, index) {
+            const item = winesData[type][region][index];
+            const modal = document.getElementById('modal');
+            const icon = typeIcons[type] || "🍷";
+            
+            document.getElementById('modalImage').textContent = icon;
+            document.getElementById('modalTitle').textContent = item.appellation;
+            document.getElementById('modalAppellation').textContent = item.appellation;
+            document.getElementById('modalChateau').textContent = item.chateau;
+            document.getElementById('modalRegion').textContent = region;
+            document.getElementById('modalType').textContent = type;
+            document.getElementById('modalYear').textContent = item.year;
+            document.getElementById('modalQuantity').textContent = item.quantity;
+            document.getElementById('modalDescription').textContent = 
+                getTypeDescription(type);
+            
+            modal.classList.add('active');
+        }
+
+        function getTypeDescription(type) {
+            const descriptions = {
+                "Vin rouge/blanc": "Collection de vins rouges et blancs provenant des plus belles régions viticoles.",
+                "Rosé": "Vins rosés légers et fruités, parfaits pour les journées ensoleillées.",
+                "Champagne": "Champagnes d'exception pour célébrer les moments importants.",
+                "Calvados": "Eau-de-vie de cidre normande, vieille en fûts de chêne.",
+                "Bière": "Sélection de bières artisanales et internationales.",
+                "Porto": "Vin muté portugais, riche et sucré.",
+                "Cidre": "Cidre traditionnel de Normandie.",
+                "Gnole": "Eau-de-vie artisanale traditionnelle.",
+                "Soda": "Boissons rafraîchissantes sans alcool.",
+                "Bouteilles Cadeaux": "Bouteilles spéciales reçues en cadeau."
+            };
+            return descriptions[type] || "Une boisson d'exception de notre collection.";
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        initSite();
+    </script>
+</body>
+</html>
